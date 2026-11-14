@@ -83,8 +83,9 @@ func TestDialTLSConfig(t *testing.T) {
 		return tls.Client(cli, conf).Handshake()
 	}
 
-	require.NoError(t, handshake("127.0.0.1", trusted), "a peer addressed by IP is checked on its chain only")
+	require.NoError(t, handshake("127.0.0.1", trusted), "a peer dialed by IP")
 	require.NoError(t, handshake("sip.example.com", trusted))
-	require.Error(t, handshake("other.example.com", trusted), "a peer addressed by name must match it")
+	require.NoError(t, handshake("trunk.example.com", trusted), "a trunk alias the certificate does not list")
 	require.Error(t, handshake("127.0.0.1", x509.NewCertPool()), "the chain must verify")
+	require.Error(t, handshake("trunk.example.com", x509.NewCertPool()), "the chain must verify")
 }
