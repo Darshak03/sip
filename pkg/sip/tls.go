@@ -50,6 +50,14 @@ func ConfigureTLS(c *tls.Config) {
 	}
 }
 
+// dialTLSConfig is used for outgoing TLS when we have no TLS listener, e.g. when a load balancer in front ends TLS.
+// Like ConfigureTLS it checks the chain only: carriers serve one certificate that does not list each customer's trunk name.
+func dialTLSConfig() *tls.Config {
+	c := &tls.Config{}
+	ConfigureTLS(c)
+	return c
+}
+
 // defaultALPNProtocols is the default set of ALPN protocols for SIP over TLS.
 var defaultALPNProtocols = []string{"sip"}
 
